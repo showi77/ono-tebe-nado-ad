@@ -1,1 +1,390 @@
-/* место для вашего кода */
+:root {
+    --default-color: black;
+
+    --header-footer-margin: 25px;
+
+    --header-footer-height: 250px;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    font-family: Raleway, sans-serif;
+}
+
+/*
+блок header
+*/
+.header-container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: var(--header-footer-height);
+    max-height: var(--header-footer-height);
+    background-color: white;
+}
+
+.header__nav {
+    margin: var(--header-footer-margin);
+    justify-self: start;
+}
+
+.header__nav-text {
+    color: var(--default-color);
+    text-decoration: underline;
+}
+
+.active-link-text {
+    text-decoration: none;
+}
+
+.header__logo {
+    margin: var(--header-footer-margin);
+    justify-self: center;
+}
+
+.header__logo-main {
+    width: 144px;
+    height: 144px;
+}
+
+.header__about {
+    margin: var(--header-footer-margin);
+    justify-self: end;
+    max-width: 185px;
+    min-width: 185px;
+}
+
+.header__about-list {
+   list-style: none;
+}
+
+.header__about-li {
+    overflow-wrap: break-word;
+}
+
+/*
+блок main
+*/
+
+.preview {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: grid;
+}
+
+.preview > * {
+    grid-area: 1/1;
+}
+
+.preview__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0.4);
+}
+
+.preview__title-container {
+    display: grid;
+    color: white;
+    z-index: 10;
+    padding: 40px;
+    grid-template-areas:
+    ". . . . ."
+    "first . . . ."
+    ". . second . ."
+    ". . . . third"
+    ". . . . ."
+    "bottom bottom bottom bottom bottom";
+}
+
+.preview__title-first {
+    grid-area: first;
+    font-size: 100px;
+    font-weight: 700;
+}
+
+.preview__title-second {
+    grid-area: second;
+    font-size: 100px;
+    font-weight: 700;
+}
+
+.preview__title-third {
+    grid-area: third;
+    font-size: 100px;
+    font-weight: 700;
+}
+
+.preview__bottom {
+    grid-area: bottom;
+    display: flex;
+    justify-content: space-between;
+}
+
+.preview__bottom-text {
+    font-weight: 100;
+    font-size: 30px;
+}
+
+.preview__bottom-button {
+    padding: 0px 20px 0px 20px;
+    color: white;
+    font-weight: 100;
+    font-size: 30px;
+    height: 50px;
+
+    background: none;
+    border: 1px solid white;
+    appearance: none;
+    box-shadow: none;
+
+    transition: transform 0.2s ease;
+}
+
+.preview__bottom-button:hover {
+    color: white;
+    font-weight: 100;
+    font-size: 30px;
+
+    background: none;
+    border: 1px solid white;
+    appearance: none;
+    box-shadow: none;
+
+    transform: scale(1.03);
+}
+
+.preview__bottom-button:active {
+    color: white;
+    font-weight: 100;
+    font-size: 30px;
+
+    background: none;
+    border: 1px solid white;
+    appearance: none;
+    box-shadow: none;
+
+    transform: scale(0.97);
+}
+
+/*
+блок лоты
+*/
+
+.lots__container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-around;
+}
+
+.lots__head {
+    height: 200px;
+    align-content: end;
+    padding: 20px 70px 20px 70px;
+
+    h1 {
+        font-style: normal;
+        text-decoration: none;
+        font-size: 48px;
+        font-weight: 400;
+    }
+    
+}
+
+.lots__first-lot {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-content: space-between;
+
+    margin: 20px;
+    padding: 30px;
+    height: 500px;
+
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0.6)),
+        url(/images/card-lot-01.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.lots__second-lot {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-content: space-between;
+
+    margin: 20px;
+    padding: 30px;
+    height: 500px;
+
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0.6)),
+        url(/images/card-lot-02.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.lots__third-lot {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-content: space-between;
+
+    margin: 20px;
+    padding: 30px;
+    height: 500px;
+
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0.6)),
+        url(/images/card-lot-03.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.lots__lot-title {
+    color: white;
+    text-decoration: underline;
+    text-transform: uppercase;
+}
+
+.lots__lot-text {
+    color: white;
+    font-size: 20px;
+    font-weight: 100;
+}
+
+.lots__link-container {
+    height: 200px;
+    padding: 20px 70px 20px 70px;
+
+    a {
+        text-decoration: underline;
+        font-size: 24px;
+        font-weight: 100;
+    }
+
+    a:hover {
+        text-decoration: none;
+    }
+}
+
+/*
+блок about
+*/
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    padding: 20px;
+    margin-bottom: 150px;
+}
+
+.about__logo {
+    height: 280px;
+    width: 280px;
+    object-fit: cover;
+    display: block;
+
+    padding: 20px;
+}
+
+.circle {
+    justify-content: center;
+
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about__logo-image {
+    height: 70%;
+    width: 70%;
+}
+
+.about__text {
+    padding: 20px 0px 0px 70px;
+
+    h1 {
+        text-transform: uppercase;
+        font-size: 48px;
+        padding-top: 7rem;
+        padding-bottom: 7rem;
+    }
+
+    p {
+        font-size: 28px;
+        font-weight: 100;
+    }
+}
+
+/*
+блок footer
+*/
+
+.footer__container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: var(--header-footer-height);
+    max-height: var(--header-footer-height);
+    background-color: white;
+}
+
+.footer__about {
+    margin: var(--header-footer-margin);
+    justify-self: start;
+    max-width: 220px;
+    min-width: 220px;
+}
+
+.footer__about-list {
+   list-style: none;
+}
+
+.footer__about-li {
+    overflow-wrap: break-word;
+}
+
+.footer__nav {
+    display: flex;
+    margin: var(--header-footer-margin);
+    flex-direction: column;
+    justify-self: center;
+}
+
+.footer__nav-text {
+    color: var(--default-color);
+    text-decoration: underline;
+    display: block;
+    text-align: center;
+    width: 100%;
+}
+
+.active-link-text {
+    text-decoration: none;
+}
+
+.footer__social-logo {
+    display: flex;
+    flex-direction: row;
+    /*margin: var(--header-footer-margin);*/
+    justify-self: end;
+}
+
+.footer__logo {
+    width: 48px;
+    height: 48px;
+    margin: var(--header-footer-margin);
+}
